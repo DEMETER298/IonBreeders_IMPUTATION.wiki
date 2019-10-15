@@ -1,5 +1,5 @@
-# IonBreeders version 1.0
-IonTorrentのTorrentSuite上で動作するジェノタイピングとゲノム選抜のためのプラグインです。
+# IMPUTATION plugin version 1.0
+IonTorrentのTorrentSuite上で動作するプラグインです。連鎖解析やゲノム予測をするために、遺伝子型のフィルタリングや欠測値を補完し、解析に利用可能なジェノタイプファイルを作成します。
 
 # 1. インストールの仕方
 
@@ -32,53 +32,64 @@ Torrentブラウザからプラグインを自動でインストールするス�
 
 
 
-# 2. プラグインマニュアル
-## 2-2 IMPUTATIONプラグイン
+# 2. IMPUTATION プラグインマニュアル
 
-### 2-2-1 機能
+### 2-1 機能
 
 (1)	欠測率の高いマーカー、分離比が歪んだマーカーおよび完全連鎖マーカーを除きます。
 
 (2)	ミスマップが原因と考えられるヘテロ率の高いマーカーを除きます。
 
-(3)	各マーカーの遺伝距離に基づいて欠測遺伝子型を補完します。
+(3)	多型の得られなかったサイトを除去します。（例：全てのサンプルでB型）
 
-(4)	欠測を補完する前と後の遺伝子型のイメージ図を出力します。
+(4)	各マーカーの遺伝距離に基づいて欠測遺伝子型を補完します。
 
-### 2-2-2 入力ファイル
+(5)	欠測を補完する前と後の遺伝子型のイメージ図を出力します。
 
-(1)	CSV形式で遺伝子型ファイルを準備してください。ABHプラグインの出力ファイルはR/qtlの入力ファイルとして使用することができます。
- 
-(2)	タブ区切りテキストファイルで遺伝子型ファイルを準備してください。遺伝距離は推定値でも構いません。
- 
+(6)	マーカー間のLODスコアおよび組換え画分のイメージ図を出力します。
+
+
+### 2-2 入力ファイル
+
+(1)	CSV形式で遺伝子型ファイルを準備してください。ABHプラグインの出力ファイル(`ABH(R/qtl,IonBreeders)`) はR/qtlおよびIMPUTATIONプラグインの入力ファイルとして使用することができます。
+ * このCSVファイルはエクセルで開くことができます。
+      <img src="https://user-images.githubusercontent.com/40309394/65671484-4d5fb900-e082-11e9-9b82-8caf8e2905c5.png" width="600"> 
+
+
+(2)	CSVファイルで遺伝子型ファイルを準備してください。エクセルで作成することができます（csvとして保存）。遺伝距離(cM)は推定値でも構いません。欠測値補完の手法で"no_dbl_XO"を選択する場合のみ物理位置の入力が可能です。
+  ![distance_file](https://user-images.githubusercontent.com/40309394/65736913-b47b7d00-e117-11e9-8019-12c086bcea37.png)
+
 
 ### 2-2-3 実行
 
-(1)	プラグインリストから IonBreeders_Imputationをクリックしてください。
+(1)	プラグインリストから IonBreeders_IMPUTATIONをクリックしてください。
 
 (2)	以下の解析画面が表示されます。設定する内容は以下の通りです。
 
-![image](https://user-images.githubusercontent.com/40309394/54862886-68283c80-4d84-11e9-90c5-c57cb4c92167.png)
- 
-* Exclude markers with a uniform genotype for all samples：全てのサンプルで同じ遺伝子型のマーカーを除きます。
+<kbd><img src="https://user-images.githubusercontent.com/40309394/65737626-ff968f80-e119-11e9-8674-7747b8abd3e1.png" /></kbd>
 
-* Exclude markers with a genotyping rate < X% ： ジェノタイピング率がX％以下のマーカーを除きます (0から100の値を入力します) 。
+`Exclude markers with a uniform genotype for all samples` : 全てのサンプルで同じ遺伝子型のマーカーを除きます。
+
+`Exclude markers with a genotyping rate < X% ` : ジェノタイピング率がX％以下のマーカーを除きます (0から100の値を入力します)
+
+`Exclude samples with less than X% of markers genotyped` : ジェノタイピング率がX％以下のサンプルを除きます (0から100の値を入力します)
 
 * Exclude samples with less than X% of markers genotyped ： ジェノタイピングできたマーカー数の比がX％以下のサンプルを除きます (0から100の値を入力します) 。
 
-* If more than X% of samples were genotyped, remove the perfectly correlated markers retaining one representative　： ジェノタイピング率がX以上のマーカーについて、完全連鎖マーカーを１つに集約します。ジェノタイピング率がもっとも高いマーカーが残ります (0から100の値を入力します。デフォルト値は70％です) 。
+`If more than X% of samples were genotyped, remove the perfectly correlated markers retaining one representative`  : ジェノタイピング率がX以上のマーカーについて、完全連鎖マーカーを１つに集約します。ジェノタイピング率がもっとも高いマーカーが残ります (0から100の値を入力します。デフォルト値は95％です) 。
 
-* Exclude markers showing a distorted segregation rate with a p-value lower than X ： p値がX以下の分離比が歪んだマーカーを除きます。 (0から1の値を入力します。 デフォルト値は 0.0000000001です。).
+`Exclude markers showing a distorted segregation rate with a p-value lower than X` : p値がX以下の分離比が歪んだマーカーを除きます。 (0から1の値を入力します。 デフォルト値は 0.0000000001です。).
 
-* Exclude markers with a ratio of Hetero calls greater than X% ： ヘテロ率がX％以上のマーカーを除きます。  (0から100の値を入力します。デフォルト値は50％です) 。
+`Exclude markers with a ratio of Hetero calls greater than X%` : ヘテロ率がX％以上のマーカーを除きます。  (0から100の値を入力します。デフォルト値は90％です) 。
 
-Impute the genotype based on the selected genetic distance method among four options:
-遺伝距離に基づいて欠測遺伝子型の補完を行います。imp、 argmax、 maxmarginal、 no_dbl_XO の４つの手法から選んでください。 (各方法については以下の説明をご覧ください). 
+`Impute the genotype` :遺伝距離に基づいて欠測遺伝子型の補完を行います。imp、 argmax、 maxmarginal、 no_dbl_XO の４つの手法から選んでください。 (各方法については以下の説明をご覧ください). 
 
-*  `2nd imputation` ：2回目の補完を実行します。 maxmarginalを選択した場合のみ選ぶことができます。maxmarginalによりミスジェノタイプを除いた後にargaxによる補完を行います。この方法は実用育種で利用することを想定しており、研究目的では使用しないでください。
+`2nd imputation` ：2回目の補完を実行します。 maxmarginalを選択した場合のみ選ぶことができます。maxmarginalによりミスジェノタイプを除いた後にargaxによる補完を行います。この方法は実用育種で利用することを想定しており、研究目的では使用しないでください。
 
-* `Output of genotype image` : 遺伝子型の補完前と後の遺伝子型をイメージ図で出力します。
-Output file name prefix: 出力ファイル名を入力してください。
+`Output of genotype image` : 遺伝子型の補完前と後の遺伝子型をイメージ図で出力します。
+
+`Output file name prefix` : 出力ファイル名を入力してください。
+
 
 **Imputationの各手法について**
 
@@ -91,7 +102,7 @@ Output file name prefix: 出力ファイル名を入力してください。
 `no_dbl_XO`: 組み換えの無いマーカー間の欠測を同じ遺伝子型で埋めます。マーカー間に組み換えがある場所は欠測のまま残ります。
 (例: A---A---H---H---A → AAAAA---HHHHH---A).
 
-
+<br>
 **遺伝子型の補完についての注意**
 
 この機能は欠測値を持つ個体を削除せずにマーカー回帰によってラフなゲノムスキャンを実行します。
@@ -106,23 +117,36 @@ Output file name prefix: 出力ファイル名を入力してください。
 
 実行が完了すると以下の項目が画面に表示されます。
  
-![image](https://user-images.githubusercontent.com/40309394/54862934-395e9600-4d85-11e9-877f-e940bf2720f9.png)
+　　　<img src="https://user-images.githubusercontent.com/40309394/65763462-73f32200-e15e-11e9-9cae-6683289b0734.png">  
 
-`genotype data before excluding perfectly correlated markers`: 入力した遺伝子型ファイルが表示されます。
+`input file=`: プラグインに入力したファイル
 
-`input file`: 完全連鎖マーカーが除去された遺伝子型ファイルが表示されます。
+`output genotype (R/qtl,IonBreeders)`: R/qtl やIonBreedersのプラグインに対応したフォーマットの出力ファイル
 
-`output genotype (R/qtl)`:  R/qtl形式の遺伝子型ファイル (.csv)
+`output genotype (Antmap)`: Antmapの遺伝子型入力ファイルとして利用できる出力ファイル
 
-`output genotype (Antmap)`: Antmap形式の遺伝子型ファイル (.raw)
+`output genotype (MAPMAKER)`: MAPMAKER の遺伝子型入力ファイルとして利用できる出力ファイル
 
-`output genotype list (MAPMAKER)`: マーカー名の対応表 (MAPMAKER用)
+`prep file for MAPMAKER`:  MAPMAKERの入力ファイルとして利用できる出力ファイル
 
-`marker names for MAPMAKER`: MapMerに対応した形式の遺伝子型ファイル(.raw)。MapMakerではマーカー名の文字数に制限があるため、マーカー名をAMP00Xという名前に変換して出力します。マーカー名の対応は`output genotype list (MAPMAKER)`を参照ください。
+`marker names for MAPMAKER`: マーカー名の対応表 (MAPMAKER用)。 MAPMAKERはマーカー名の文字数制限があるため、全てのマーカー名をAMP0001~AMPL9999に変換するため、対応表を出力します。
 
-`genotype image`: 遺伝子型を補完する前と後の遺伝子型イメージ図を出力します。
+　　<div align="center">
+    <img src="https://user-images.githubusercontent.com/40309394/65842464-c4d56700-e366-11e9-8c23-6cddb31d8d7e.png" width="300">  
+　　</div>  
+`genotype image`: 入力から各処理をした場合の遺伝子型をイメージ図として出力します。
 
-`output sample list`: サンプル名のリスト
+`output sample list`: サンプル名のリストを出力します。
+
+`list of removed perfectly linked markers`: 完全連鎖マーカーとして削除されたマーカーを出力します。  
+出力されるファイルは以下の通りです（エクセルファイルで開くことができます）    
+ 　　<div align="center">
+     <img src="https://user-images.githubusercontent.com/40309394/65842473-d454b000-e366-11e9-9574-2582c575e307.png"  width="400">
+ 　　</div>   
+
+<br>
+<br>
+<br>
 
 
 # バージョン情報
