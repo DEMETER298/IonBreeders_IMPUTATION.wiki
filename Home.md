@@ -8,9 +8,11 @@ IonTorrentのTorrentSuite上で動作するプラグインです。連鎖解析�
 IMPUTATIONプラグインは圧縮ファイル(zip形式)で、Githubの最新のCodeページからダウンロードすることができます。  
 インストールに必要なファイル名はIonBreeders_IMPUTATION.zipです。
 
-1. このページの右上にある **`Clone or download`** をクリックして**`Download ZIP`** を選択することで、自分のPCに自分のPCにzipアーカイブをダウンロードすることができます。
-<kbd><img src="https://user-images.githubusercontent.com/40309394/66794979-26d4c580-ef3e-11e9-914f-997c5a6c0ad9.png"/></kbd>
-2. ダウンロードしたIonBreeders_IMPUTATION-master.zipファイルを解凍することで、IonBreeders_IMPUTATION-masterというフォルダができます。
+1. **`IonBreeders_IMPUTATION.zip`** をクリックすると**`View raw`**と下部に表示されます。
+
+2. **`View raw`**をクリックすると、自分のPCにzipファイルをダウンロードすることができます。
+
+2. ダウンロードしたIonBreeders_IMPUTATION.zipファイルは解凍しないでインストール作業に進んでください。
 
 ## インストール
 
