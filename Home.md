@@ -183,3 +183,5 @@ Ogiso-Tanaka E, Yabe S and Tanaka T (2019)
 
 **IonBreeders: automated bioinformatics plugins toward genomics-assisted breeding.**
 
+Breeding Science (in press)
+
