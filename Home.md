@@ -181,5 +181,5 @@ IonBreedersソフトウェアの利用は、非商用に限ります。
 # こちらを引用してください
 Ogiso-Tanaka E, Yabe S and Tanaka T (2019)
 
-**IonBreeders: semi-automated bioinformatics plugins toward genomics-assisted breeding.**
+**IonBreeders: automated bioinformatics plugins toward genomics-assisted breeding.**
 
