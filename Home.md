@@ -179,9 +179,10 @@ IonBreedersソフトウェアの利用は、非商用に限ります。
 （C）2019年 国立研究開発法人農業・食品産業技術総合研究機構(NARO)が著作権を有しています
 
 # こちらを引用してください
-Ogiso-Tanaka E, Yabe S and Tanaka T (2019)
+Ogiso-Tanaka E, Yabe S and Tanaka T (2020)
 
 **IonBreeders: automated bioinformatics plugins toward genomics-assisted breeding.**
 
-Breeding Science (in press)
+Breeding Science 70（３）: 396-401.
 
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7372021/
